@@ -3,7 +3,8 @@
 
     python3 tools/car/build_car_pages.py
 
-Writes car-window-tinting-bangkok.html, car-window-tinting-phuket.html and car-window-film.html.
+Writes car-window-tinting-bangkok.html, car-window-tinting-phuket.html, car-window-film.html,
+car-window-film-brands.html and car-tint-darkness-guide.html.
 Edit the copy here, re-run, then run tools/i18n/build_th.py for the Thai twins.
 Prices, lifespans and claims must match the hub page (no heat/UV percentages, no "only/first").
 """
@@ -206,7 +207,7 @@ fbody = (
          'Three car films, one clear price each. Compare Carbon Classic, Ceramic Nano PRO HD and Ceramic Nano PRO MAX HD, then have it fitted at your home.',
          '✦ Fitted at homes, condos and offices in <b>Bangkok</b> &amp; <b>Phuket</b>')
     + intro('Car Window Film', 'Three car films. <span class="acc">Here is how they differ.</span>',
-            'JaiDeeClear fits three car window films: Carbon Classic, Ceramic Nano PRO HD and Ceramic Nano PRO MAX HD. Carbon Classic is the lowest price and lasts 2 to 3 years. The two Ceramic Nano films last 8 to 10 years. Prices start at ฿2,900 for a whole small car, front windscreen included. We fit every film at your home with our <a href="/car-window-tinting">mobile car tinting service</a>.',
+            'JaiDeeClear fits three car window films: Carbon Classic, Ceramic Nano PRO HD and Ceramic Nano PRO MAX HD. Carbon Classic is the lowest price and lasts 2 to 3 years. The two Ceramic Nano films last 8 to 10 years. Prices start at ฿2,900 for a whole small car, front windscreen included. We fit every film at your home with our <a href="/car-window-tinting">mobile car tinting service</a>. Two more guides: <a href="/car-window-film-brands">how to pick a car film brand</a> and <a href="/car-tint-darkness-guide">tint darkness 40, 60 and 80</a>.',
             ['Each price covers the whole car, front windscreen included', 'Old tint removed free before the new film goes on'])
     + table('Compare Car Films', 'Carbon vs ceramic <span class="acc">car film.</span>', 'What each film is, how long it lasts and who it suits.',
             ['Film', 'Type', 'Lifespan', 'Best for', 'Small car'],
@@ -226,3 +227,76 @@ page('car-window-film', 'Car Window Film: Types, Shades &amp; Prices | JaiDeeCle
      'Car Window Film', 'Car Window Film — JaiDeeClear',
      'Three car window films fitted at the customer\'s home in Bangkok and Phuket: Carbon Classic, Ceramic Nano PRO HD and Ceramic Nano PRO MAX HD. Free old tint removal and a written warranty.',
      ['Bangkok', 'Phuket'], fbody, fqa)
+
+# ---- car film brand guide ----
+GUIDE_LINKS = [('/car-window-film', 'Our three car films', 'Type, lifespan and price'),
+               ('/car-tint-darkness-guide', 'Tint darkness 40, 60, 80', 'Which shade for which window'),
+               ('/car-window-tinting', 'Car tinting at home', 'How the mobile service works')]
+bqa = [
+    ('Which car window film brand is best?', 'No single brand is best for every car. Judge any film on five things: the film type, the total heat it rejects, the written warranty, how long it lasts and who fits it. A good ceramic film fitted well beats a famous name fitted badly.'),
+    ('Is ceramic film better than carbon film?', 'Ceramic film rejects more heat, keeps a clear view out and lasts longer. Carbon film costs less. Our Carbon Classic lasts 2 to 3 years. Our Ceramic Nano films last 8 to 10 years.'),
+    ('What is the difference between IR rejection and TSER?', 'IR rejection counts only the infrared part of sunlight. TSER means total solar energy rejected, which counts all of it. Compare films by TSER, and compare the same number across brands.'),
+    ('Do well-known brands cost more?', 'Often, yes. Lamina, 3M, V-Kool and Xtra-Cole are among the well-known names in Thailand, and each sells several series at different prices. Ask every shop for one price for the whole car, windscreen included, so you can compare like with like.'),
+    ('What film does JaiDeeClear fit?', 'Three films: Carbon Classic, Ceramic Nano PRO HD and Ceramic Nano PRO MAX HD. A small car costs from ฿2,900. We fit at your home in Bangkok and Phuket, remove old tint free and give a written warranty.'),
+]
+bbody = (
+    hero('Car Window Film · Brand Guide',
+         'Which Car Window Film Brand <span class="acc">Is Best?</span>',
+         'No single brand wins for every car. Here are the five things to check before you pay, and what to ask any tint shop.',
+         '✦ Fitted at homes, condos and offices in <b>Bangkok</b> &amp; <b>Phuket</b>')
+    + intro('Car Film Brand Guide', 'The short answer: check the film, <span class="acc">not the logo.</span>',
+            'The best car window film brand is the one that gives you the right film type, a heat number you can compare, a written warranty and a careful fitter. A famous name does not fix a poor install. Use the five checks below with any shop, then compare the price for the whole car. JaiDeeClear fits <a href="/car-window-film">three car films</a> from ฿2,900 per car, at your home.',
+            ['Compare the same heat number across brands', 'Ask for the warranty in writing before you pay'])
+    + table('Five Checks', 'What to check before you pick a <span class="acc">brand.</span>', 'Ask every shop the same five questions.',
+            ['Check', 'Why it matters', 'What to ask'],
+            [['Film type', 'Dyed film is the cheapest and can fade. Carbon holds its colour. Ceramic rejects more heat. Metal film can affect phone and GPS signal.', 'Is this film dyed, carbon, ceramic or metal?'],
+             ['Heat number', 'IR rejection counts only part of the sun\'s heat. TSER counts all of it.', 'What is the TSER for this exact film and shade?'],
+             ['Warranty', 'A spoken promise is hard to claim on.', 'Can I see the written warranty terms first?'],
+             ['Lifespan', 'A cheap film you replace in 2 years can cost more per year.', 'How many years should this film last?'],
+             ['Fitting', 'Dust, bubbles and bad cuts come from the install, not the brand.', 'Who fits it, and do you remove the old film?']],
+            'Use the same five questions with every shop so you compare like with like.')
+    + FILMS + PRICING
+    + links('Keep Reading', 'More car film <span class="acc">guides.</span>', GUIDE_LINKS)
+    + faq('Brand Questions', 'Car film brands: your questions <span class="acc">answered.</span>', bqa)
+    + final('Car Window Film', 'Want a straight price for your car?', 'Send us your car model and address. We reply with one price for the whole car.'))
+page('car-window-film-brands', 'Best Car Window Film Brand? 5 Things to Check | JaiDeeClear',
+     'Which car window film brand is best? Check film type, heat number, warranty, lifespan and fitting. Our car films start at ฿2,900, fitted at your home.',
+     'Car Film Brands', 'Car Window Film Brand Guide — JaiDeeClear',
+     'A guide to choosing a car window film brand in Thailand: film type, heat rejection, written warranty, lifespan and fitting.',
+     ['Bangkok', 'Phuket'], bbody, bqa)
+
+# ---- tint darkness guide ----
+dqa = [
+    ('What do 40, 60 and 80 mean on car tint?', 'They are Thai shop terms for how dark the film is. A higher number is darker. 40 is light, 60 is medium and 80 is the darkest. The numbers are a rough guide and differ between brands.'),
+    ('What is VLT?', 'VLT means visible light transmission. It is the share of light that passes through the film. A lower VLT is a darker film. Ask for the VLT to compare shades between brands.'),
+    ('Which shade is best for the front windscreen?', 'Most drivers pick a light shade, around 40, for the windscreen. It keeps a clear view at night and in the rain.'),
+    ('Does a darker film block more heat?', 'Not always. Heat rejection depends on the film type more than the shade. A light ceramic film can reject more heat than a dark carbon film.'),
+    ('Is 80 too dark for night driving?', 'It can be. The darkest shades cut what you see at night, in car parks and in heavy rain. If you drive a lot after dark, choose a lighter shade for the front side windows.'),
+    ('Can I see the shades before I choose?', 'Yes. Each of our films comes in several shades, from light to dark. We bring samples so you can see them on your own glass before we start.'),
+]
+dbody = (
+    hero('Car Tint · Darkness Guide',
+         'Car Tint 40, 60 or 80: <span class="acc">Which Shade</span> to Pick',
+         'What the numbers mean, how dark each one looks and which shade suits each window of your car.',
+         '✦ Fitted at homes, condos and offices in <b>Bangkok</b> &amp; <b>Phuket</b>')
+    + intro('Tint Darkness Guide', '40 is light. 60 is medium. <span class="acc">80 is the darkest.</span>',
+            'In Thai tint shops, 40, 60 and 80 describe how dark a car film is. A higher number is darker. Many drivers in Thailand choose 40 for the front windscreen and 60 for the rest of the car. The numbers are a rough guide, so ask for the VLT, the share of light that passes through. JaiDeeClear brings shade samples to your home, and every <a href="/car-window-film">car film</a> comes in several shades.',
+            ['A darker film does not always block more heat', 'See the samples on your own glass before we start'])
+    + table('Shade Chart', 'Car tint 40 vs 60 vs <span class="acc">80.</span>', 'Light passing through is approximate and differs between brands.',
+            ['Shade', 'Light passing through', 'How it looks', 'Often used on'],
+            [['40', 'About 35% or more', 'Light. Clear view day and night', 'Front windscreen'],
+             ['60', 'About 20%', 'Medium. More privacy, still easy to see out', 'Side and rear windows'],
+             ['80', 'About 5%', 'The darkest. Hard to see in, harder to see out at night', 'Rear windows, for privacy']],
+            'Approximate figures. Ask for the VLT of the exact film and shade.')
+    + FILMS + PRICING
+    + links('Keep Reading', 'More car film <span class="acc">guides.</span>',
+            [('/car-window-film', 'Our three car films', 'Type, lifespan and price'),
+             ('/car-window-film-brands', 'Which film brand is best?', 'Five things to check'),
+             ('/car-window-tinting', 'Car tinting at home', 'How the mobile service works')])
+    + faq('Shade Questions', 'Car tint darkness: your questions <span class="acc">answered.</span>', dqa)
+    + final('Car Tinting at Home', 'Not sure how dark to go?', 'Send us your car model and address. We bring the shade samples to you.'))
+page('car-tint-darkness-guide', 'Car Tint 40 vs 60 vs 80: Which Shade to Pick | JaiDeeClear',
+     'Car tint 40, 60 and 80 explained: how dark each shade is, what VLT means and which shade suits each window. We bring samples to your home.',
+     'Tint Darkness Guide', 'Car Tint Darkness Guide — JaiDeeClear',
+     'A guide to car tint darkness in Thailand: what 40, 60 and 80 mean, what VLT is and which shade suits each window.',
+     ['Bangkok', 'Phuket'], dbody, dqa)
